@@ -1,21 +1,10 @@
 def solution(brown, yellow):
-    answer = []
-    y = []
-    total = []
+    total = brown + yellow
     
-    for i in range(1, yellow + 1):
-        if yellow % i == 0:
-            y.append(i)
+    for h in range(3, total + 1):
+        if total % h == 0:
+            w = total // h
             
-    for i in range(1, brown + yellow + 1):
-        if (brown + yellow) % i == 0:
-            total.append(i)
-            
-    for w in total:
-        h = (brown + yellow) // w
-        if (h - 2) * (w - 2) == yellow:
-            if w >= h:
-                answer.append(w)
-                answer.append(h)
-            
-    return answer
+            if (w - 2) * (h - 2) == yellow:
+                return [w, h]
+        
